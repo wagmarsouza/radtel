@@ -8,7 +8,7 @@ if (-not (Test-Path -LiteralPath $csc)) { $csc = Join-Path $framework 'csc.exe' 
 $output = Join-Path $testsRoot 'RadtelUploader.English.Tests.exe'
 
 $arguments = @(
-    '/nologo', '/target:exe', '/platform:x86', '/optimize+', '/langversion:latest',
+    '/nologo', '/target:exe', '/platform:x86', '/optimize+', '/langversion:5',
     "/out:$output",
     "/reference:$(Join-Path $framework 'System.dll')",
     "/reference:$(Join-Path $framework 'System.Core.dll')",

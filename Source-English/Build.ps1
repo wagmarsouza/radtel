@@ -29,7 +29,7 @@ $references = @(
 
 $arguments = @(
     '/nologo', '/target:winexe', '/platform:x86', '/optimize+',
-    '/langversion:latest', "/out:$output"
+    '/langversion:5', "/out:$output"
 )
 foreach ($reference in $references) { $arguments += "/reference:$reference" }
 $arguments += $sources
