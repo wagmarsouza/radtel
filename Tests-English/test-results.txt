@@ -1,0 +1,21 @@
+﻿Tests executed at 2026-11-27 08:09:55
+Passed: 17
+Failed: 0
+
+PASS  Primary valid HEX
+PASS  Invalid checksum
+PASS  Truncated file
+PASS  Missing EOF
+PASS  Extended addressing
+PASS  Overlapping segments
+PASS  Incompatible/protected address
+PASS  Empty file
+PASS  Size differs from original
+PASS  Path containing spaces
+PASS  Unicode path
+PASS  Writer payload integrity
+PASS  Normal simulation and progress
+PASS  Timeout and simulated retry
+PASS  Simulated unexpected response
+PASS  Simulated interruption
+PASS  Official RT-1000 compatibility
