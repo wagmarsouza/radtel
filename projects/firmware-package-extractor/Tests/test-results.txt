@@ -1,0 +1,25 @@
+Tests executed at 2026-11-27T09:03:00
+Passed: 21
+Failed: 0
+
+PASS  valid Intel HEX
+PASS  bad checksum
+PASS  missing EOF
+PASS  non-PE rejected
+PASS  truncated PE rejected
+PASS  ASCII candidate in PE overlay
+PASS  UTF-16LE candidate
+PASS  concatenated records
+PASS  multiple candidates
+PASS  invalid candidate is marked invalid
+PASS  logical comparison equal
+PASS  logical comparison detects byte difference
+PASS  safe output name
+PASS  Unicode path
+PASS  package size safety limit
+PASS  cancellation
+PASS  JSON manifest omits private path
+PASS  HEX to BIN
+PASS  HEX to BIN gap fill
+PASS  BIN to HEX round trip
+PASS  BIN to HEX crosses 64 KiB boundary

@@ -1,19 +1,36 @@
 # Private/reference reverse-engineering material
-Analysis/
-Tools/
-Logs/
-Source/
-Tests/
+/Analysis/
+/Tools/
+/Logs/
+/Source/
+/Tests/
+projects/universal-uploader/Analysis/
+projects/universal-uploader/Tools/
+projects/universal-uploader/Logs/
+projects/universal-uploader/Source/
+projects/universal-uploader/Tests/
+projects/universal-uploader/Source-English/Tools/
+projects/universal-uploader/Source-PT-BR/Tools/
 
 # Publish only the explicitly approved test HEX
-Firmware/*
-!Firmware/V1_23_261016_TESTE.hex
+projects/universal-uploader/Firmware/*
+!projects/universal-uploader/Firmware/V1_23_261016_TESTE.hex
 
 # Build outputs are uploaded as GitHub Release assets, not committed
-Release/*.exe
-Release/*.pdb
-Tests-English/*.exe
-Tests-English/TempRun_*/
+projects/universal-uploader/Release/*.exe
+projects/universal-uploader/Release/*.pdb
+projects/universal-uploader/Tests-English/*.exe
+projects/universal-uploader/Tests-English/TempRun_*/
+projects/universal-uploader/Tests-PT-BR/*.exe
+projects/universal-uploader/Tests-PT-BR/TempRun_*/
+
+# Firmware package extractor private inputs and generated outputs
+projects/firmware-package-extractor/PrivateInputs/
+projects/firmware-package-extractor/PrivateResults/
+projects/firmware-package-extractor/Release/*.exe
+projects/firmware-package-extractor/Release/*.pdb
+projects/firmware-package-extractor/Tests/*.exe
+projects/firmware-package-extractor/Tests/TempRun_*/
 
 # Local checksum manifest references private files
 SHA256SUMS.txt

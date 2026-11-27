@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — 2026-11-27
+
+- Reorganização do uploader dentro do repositório compartilhado de ferramentas Radtel.
+- Inclusão das compilações completas em português do Brasil e inglês.
+- Inclusão de comandos combinados de compilação, checksums e testes.
+- Confirmação de 17/17 testes em cada idioma e inspeção visual das duas interfaces.
+
 ## 1.0.0 — 2026-11-24
 
 - Análise estática e descompilação do uploader original.

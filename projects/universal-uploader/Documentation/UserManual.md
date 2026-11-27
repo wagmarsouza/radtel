@@ -2,7 +2,7 @@
 
 ## 1. Validação offline
 
-1. Abra `Radtel_RT-1000_Universal_Uploader.exe`.
+1. Abra `Radtel_RT-1000_Universal_Uploader_PT-BR.exe` para português ou `Radtel_RT-1000_Universal_Uploader_EN.exe` para inglês.
 2. Selecione o modelo correto.
 3. Clique em **Procurar arquivo…** e escolha o Intel HEX.
 4. Clique em **VALIDAR FIRMWARE**.

@@ -1,0 +1,21 @@
+﻿Testes executados em 2026-11-24 16:27:45
+Aprovados: 17
+Falharam: 0
+
+PASS  HEX válido principal
+PASS  Checksum incorreto
+PASS  Arquivo truncado
+PASS  Ausência de EOF
+PASS  Endereçamento estendido
+PASS  Sobreposição de segmentos
+PASS  Endereço incompatível/protegido
+PASS  Arquivo vazio
+PASS  Tamanho diferente do original
+PASS  Caminho com espaços
+PASS  Caminho Unicode
+PASS  Integridade dos dados entregues
+PASS  Simulação normal e progresso
+PASS  Timeout e retransmissão simulada
+PASS  Resposta inesperada simulada
+PASS  Interrupção simulada
+PASS  Compatibilidade oficial RT-1000

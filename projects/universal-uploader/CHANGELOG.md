@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — 2026-11-27
+
+- Moved the uploader into the shared Radtel tools repository structure.
+- Added complete PT-BR and English release builds.
+- Added combined build, checksum, and test entry points.
+- Confirmed 17/17 tests in each language and visually inspected both interfaces.
+
 ## 1.1.0 — 2026-11-27
 
 - Added a fully English user interface and English runtime diagnostics.
