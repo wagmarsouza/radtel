@@ -14,6 +14,10 @@ Validates external Intel HEX firmware, provides a no-hardware dry run, and prese
 
 Performs static analysis of Windows updater packages without executing them, extracts coherent embedded Intel HEX candidates, compares memory maps, and converts Intel HEX ↔ BIN. PT-BR and English executables are included.
 
+## Firmware mods (RT-1000 Pro)
+
+Community-built firmware mods for the RT-1000 Pro are published as downloadable `.bin` / `.hex` under [Releases](https://github.com/wagmarsouza/radtel/releases) - see [**RT-1000 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/firmware-mods-v1): wide 18-999 MHz RX/tuning, DSB/AM TX, 3-level TX power, cross-band RX, and display options. Flash them with the Universal Uploader above; each file lists its SHA-256.
+
 ## Repository policy
 
 - Original manufacturer executables, extracted firmware, private analysis dumps, and third-party tools are never published.
