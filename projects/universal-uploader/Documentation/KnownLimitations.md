@@ -1,7 +1,7 @@
 # Limitações conhecidas e riscos residuais
 
 - Nenhuma gravação física foi realizada; testes offline não comprovam funcionamento em hardware real.
-- O modelo exato do microcontrolador e revisões de placa não foram identificados.
+- Uma fotografia da placa identifica o MCU deste RT-1000 Pro como AT32F435CGT7 (1.024 KB de flash interna); outras revisões de placa não foram identificadas.
 - O protocolo original não possui comando de identificação de modelo; a seleção é responsabilidade explícita do usuário.
 - A compatibilidade RT-1000 baseia-se na distribuição conjunta oficial do V1.23 para RT-1000/RT-1000PRO, não em identificação elétrica do rádio conectado.
 - Não há verify/readback pós-gravação no uploader original.
