@@ -19,8 +19,6 @@ namespace RadtelUniversalUploader
 
     internal static class FirmwarePolicy
     {
-        public const uint KnownDataEnd = 0x0803E3DB;
-        public const int KnownDataLength = 244700;
         public const string OriginalProtocolImageSha256 = "3CFBA57AFF3708ED1B2E4163A3D2590D6C3A17E9832F41882CCA7780405042CD";
 
         public static CompatibilityResult Evaluate(HexParseResult hex, RadioModel model)
@@ -56,18 +54,18 @@ namespace RadtelUniversalUploader
             }
             result.Checks.Add("OK — nenhum byte invade a região protegida 0x08000000–0x080027FF.");
 
-            bool exactFootprint = hex.StartAddress == IntelHexParser.ProtocolStart &&
-                                  hex.EndAddress == KnownDataEnd &&
-                                  hex.DataByteCount == KnownDataLength &&
-                                  hex.Segments.Count == 1;
-            if (!exactFootprint)
+            bool contiguousLayout = hex.StartAddress == IntelHexParser.ProtocolStart &&
+                                    hex.EndAddress.HasValue &&
+                                    hex.DataByteCount == (int)(hex.EndAddress.Value - IntelHexParser.ProtocolStart + 1) &&
+                                    hex.Segments.Count == 1;
+            if (!contiguousLayout)
             {
                 result.CanSimulate = true;
-                result.Summary = "A região é permitida, mas o layout difere do firmware de referência; atualização real bloqueada.";
-                result.Checks.Add("FALHA — layout esperado: 244.700 bytes contínuos, 0x08002800–0x0803E3DB.");
+                result.Summary = "A imagem deve ser contínua desde o início da aplicação; atualização real bloqueada.";
+                result.Checks.Add("FALHA — dados contínuos desde 0x08002800, terminando até 0x0803FFFF (máximo de 251.904 bytes).");
                 return result;
             }
-            result.Checks.Add("OK — layout de dados idêntico ao padrão original comprovado.");
+            result.Checks.Add("OK — dados contínuos cabem na imagem de 251.904 bytes enviada pelo gravador original.");
 
             uint stackPointer = ReadUInt32(hex, IntelHexParser.ProtocolStart);
             uint resetVector = ReadUInt32(hex, IntelHexParser.ProtocolStart + 4);

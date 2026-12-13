@@ -15,7 +15,7 @@ internal static class TestRunner
     {
         string projectRoot = args.Length > 0 ? Path.GetFullPath(args[0]) : Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ".."));
         string firmware = Path.Combine(projectRoot, "Firmware", "V1_23_261016_TESTE.hex");
-        string temp = Path.Combine(projectRoot, "Tests", "TempRun_" + Guid.NewGuid().ToString("N"));
+        string temp = Path.Combine(projectRoot, "Tests-PT-BR", "TempRun_" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(temp);
         try
         {
@@ -83,12 +83,50 @@ internal static class TestRunner
                 Assert(!IntelHexParser.Parse(path).IsValid, "empty accepted");
             });
 
-            Run("Tamanho diferente do original", delegate
+            Run("Vetores inválidos são rejeitados independentemente do tamanho", delegate
             {
                 string path = Write(temp, "small.hex", new[] { Record(2, 0, 4, new byte[] { 0x08, 0x00 }), Record(4, 0x2800, 0, new byte[] { 1, 2, 3, 4 }), Record(0, 0, 1, new byte[0]) });
                 HexParseResult value = IntelHexParser.Parse(path);
                 Assert(value.IsValid, "fixture invalid");
-                Assert(!FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "different size accepted");
+                Assert(!FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "invalid vectors accepted");
+            });
+
+            Run("Primeiro byte após OEM é aceito", delegate
+            {
+                HexParseResult value = IntelHexParser.Parse(ExtendFirmware(temp, firmware, 1));
+                Assert(value.IsValid, "extended fixture invalid");
+                Assert(value.EndAddress == 0x0803E3DC && value.DataByteCount == 244701, "extension range");
+                Assert(FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "first zero-fill byte rejected");
+                Assert(value.ProtocolImage[244700] == 0xA5, "extended byte missing from writer image");
+            });
+
+            Run("Aplicação completa de 251.904 bytes cabe no último pacote", delegate
+            {
+                HexParseResult value = IntelHexParser.Parse(ExtendFirmware(temp, firmware, 7204));
+                Assert(value.IsValid, "full-size fixture invalid");
+                Assert(value.EndAddress == 0x0803FFFF && value.DataByteCount == IntelHexParser.ProtocolImageLength, "maximum range");
+                Assert(FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "full image rejected");
+                byte[] last = OriginalProtocol.BuildPacket(value.ProtocolImage, 245 * OriginalProtocol.BlockSize);
+                Assert(last[1026] == 0xA5, "last application byte omitted from final packet");
+            });
+
+            Run("Primeiro endereço além da imagem é rejeitado", delegate
+            {
+                List<string> lines = File.ReadAllLines(firmware).ToList();
+                lines.Insert(lines.Count - 1, Record(2, 0, 4, new byte[] { 0x08, 0x04 }));
+                lines.Insert(lines.Count - 1, Record(1, 0, 0, new byte[] { 0xA5 }));
+                HexParseResult value = IntelHexParser.Parse(Write(temp, "past_end.hex", lines));
+                Assert(value.IsValid, "out-of-range fixture invalid");
+                Assert(!FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "address 0x08040000 accepted");
+            });
+
+            Run("Lacuna antes da extensão é rejeitada", delegate
+            {
+                List<string> lines = File.ReadAllLines(firmware).ToList();
+                lines.Insert(lines.Count - 1, Record(1, 0xE3DD, 0, new byte[] { 0xA5 }));
+                HexParseResult value = IntelHexParser.Parse(Write(temp, "extension_gap.hex", lines));
+                Assert(value.IsValid, "gap fixture invalid");
+                Assert(!FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "gap accepted");
             });
 
             Run("Caminho com espaços", delegate
@@ -163,7 +201,7 @@ internal static class TestRunner
         string report = "Testes executados em " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + Environment.NewLine +
                         "Aprovados: " + passed + Environment.NewLine + "Falharam: " + failed + Environment.NewLine + Environment.NewLine +
                         String.Join(Environment.NewLine, Results.ToArray()) + Environment.NewLine;
-        string output = Path.Combine(projectRoot, "Tests", "test-results.txt");
+        string output = Path.Combine(projectRoot, "Tests-PT-BR", "test-results.txt");
         File.WriteAllText(output, report, new UTF8Encoding(true));
         Console.Write(report);
         Environment.ExitCode = failed == 0 ? 0 : 1;
@@ -185,6 +223,19 @@ internal static class TestRunner
         string path = Path.Combine(root, name);
         File.WriteAllLines(path, lines, Encoding.ASCII);
         return path;
+    }
+
+    private static string ExtendFirmware(string root, string firmware, int extensionLength)
+    {
+        List<string> lines = File.ReadAllLines(firmware).ToList();
+        lines.RemoveAt(lines.Count - 1); // EOF
+        for (int offset = 0; offset < extensionLength; offset += 16)
+        {
+            int count = Math.Min(16, extensionLength - offset);
+            lines.Add(Record(count, 0xE3DC + offset, 0, Enumerable.Repeat((byte)0xA5, count).ToArray()));
+        }
+        lines.Add(Record(0, 0, 1, new byte[0]));
+        return Write(root, "extended_" + extensionLength + ".hex", lines);
     }
 
     private static string Record(int count, int address, int type, byte[] data)

@@ -8,5 +8,5 @@
 - Erase and reboot may occur internally after UPDATE, but no separate commands were observed.
 - The original closes after the last packet without waiting for a final ACK; this behavior is preserved.
 - Real retransmission is disabled because command idempotence was not verified.
-- The safety policy intentionally blocks firmware with a different data footprint, even if it might be legitimate.
+- The uploader accepts contiguous application data up to `0x0803FFFF`, the end of the original writer's 246-block image. Writes beyond that address have not been verified.
 - No manufacturer recovery procedure for a failed RT-1000/RT-1000 Pro application update was found.

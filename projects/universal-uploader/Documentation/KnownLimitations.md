@@ -10,5 +10,5 @@
 - O timeout de quatro segundos é proteção nova para evitar espera infinita; não houve teste em hardware para calibrá-lo.
 - Retransmissão real é desabilitada porque a idempotência não foi comprovada.
 - O registro Intel HEX tipo 05 é validado quando existe, mas não é usado na imagem serial, como no original.
-- A política bloqueia layouts diferentes mesmo que possam ser legítimos; ampliar a compatibilidade exige novo firmware oficial e evidência de mapa.
+- A política aceita dados contínuos desde `0x08002800` até `0x0803FFFF`, limite da imagem de 246 blocos enviada pelo gravador original. Não há comprovação de escrita acima de `0x0803FFFF`.
 - Não há mecanismo de recuperação comprovado após corrupção de bootloader/aplicação.

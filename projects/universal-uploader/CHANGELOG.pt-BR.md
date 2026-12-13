@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 — 2026-12-13
+
+- Aceita dados Intel HEX contínuos de `0x08002800` até `0x0803FFFF`, limite de 251.904 bytes da imagem enviada pelo gravador original.
+- Preserva o preenchimento com zeros para arquivos menores e a sequência serial original de 246 blocos.
+- Inclui testes para o primeiro byte após o OEM, o último byte da imagem, endereço fora da faixa e lacunas; 21/21 testes aprovados em cada idioma.
+- O bootloader residente no rádio permanece intacto; capacidade além de `0x08040000` não comprovada.
+
 ## 1.2.0 — 2026-11-27
 
 - Reorganização do uploader dentro do repositório compartilhado de ferramentas Radtel.

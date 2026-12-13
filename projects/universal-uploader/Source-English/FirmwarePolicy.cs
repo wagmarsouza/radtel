@@ -19,8 +19,6 @@ namespace RadtelUniversalUploader
 
     internal static class FirmwarePolicy
     {
-        public const uint KnownDataEnd = 0x0803E3DB;
-        public const int KnownDataLength = 244700;
         public const string OriginalProtocolImageSha256 = "3CFBA57AFF3708ED1B2E4163A3D2590D6C3A17E9832F41882CCA7780405042CD";
 
         public static CompatibilityResult Evaluate(HexParseResult hex, RadioModel model)
@@ -56,18 +54,18 @@ namespace RadtelUniversalUploader
             }
             result.Checks.Add("OK — no byte overlaps the protected 0x08000000–0x080027FF region.");
 
-            bool exactFootprint = hex.StartAddress == IntelHexParser.ProtocolStart &&
-                                  hex.EndAddress == KnownDataEnd &&
-                                  hex.DataByteCount == KnownDataLength &&
-                                  hex.Segments.Count == 1;
-            if (!exactFootprint)
+            bool contiguousLayout = hex.StartAddress == IntelHexParser.ProtocolStart &&
+                                    hex.EndAddress.HasValue &&
+                                    hex.DataByteCount == (int)(hex.EndAddress.Value - IntelHexParser.ProtocolStart + 1) &&
+                                    hex.Segments.Count == 1;
+            if (!contiguousLayout)
             {
                 result.CanSimulate = true;
-                result.Summary = "The region is allowed, but the layout differs from the reference firmware; real update blocked.";
-                result.Checks.Add("FAIL — expected layout: 244,700 contiguous bytes, 0x08002800–0x0803E3DB.");
+                result.Summary = "The image must be contiguous from the application start; real update blocked.";
+                result.Checks.Add("FAIL — expected contiguous data from 0x08002800, ending no later than 0x0803FFFF (251,904 bytes maximum).");
                 return result;
             }
-            result.Checks.Add("OK — data layout matches the verified original pattern.");
+            result.Checks.Add("OK — contiguous application data fits the 251,904-byte image sent by the original writer.");
 
             uint stackPointer = ReadUInt32(hex, IntelHexParser.ProtocolStart);
             uint resetVector = ReadUInt32(hex, IntelHexParser.ProtocolStart + 4);

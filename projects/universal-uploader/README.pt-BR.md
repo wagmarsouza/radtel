@@ -4,6 +4,7 @@ Aplicativo WinForms portátil para Windows 11 que seleciona firmware Intel HEX e
 
 ## Executável
 
+- [Download da versão v1.3.0](https://github.com/wagmarsouza/radtel/releases/tag/uploader-v1.3.0).
 - `Release/Radtel_RT-1000_Universal_Uploader_PT-BR.exe`
 - `Release/Radtel_RT-1000_Universal_Uploader_EN.exe`
 
@@ -17,7 +18,7 @@ Não requer instalação, serviço, conexão com a internet, telemetria ou privi
 4. Execute **SIMULAÇÃO / DRY RUN** antes de qualquer operação real.
 5. Para atualização real, selecione manualmente uma porta COM e confirme o diálogo de risco.
 
-O programa nunca abre uma porta ao iniciar. O botão real permanece desabilitado sem firmware válido, layout compatível e porta selecionada.
+O programa nunca abre uma porta ao iniciar. O botão real permanece desabilitado sem firmware válido, dados contínuos dentro da região da aplicação e porta selecionada.
 
 ## Evidências principais
 
@@ -32,13 +33,13 @@ O programa nunca abre uma porta ao iniciar. O botão real permanece desabilitado
 
 - Checksums Intel HEX, EOF, tipos 00–05, sobreposição, duplicatas, lacunas e regiões são verificados.
 - Dados abaixo de `0x08002800` ou acima de `0x0803FFFF` são bloqueados.
-- Layout diferente do firmware oficial V1.23 é bloqueado para atualização real.
+- O tamanho dos dados pode superar os 244.700 bytes do V1.23 até o máximo de 251.904 bytes enviados pelo gravador. A imagem deve ser contínua desde `0x08002800`; bytes restantes seguem preenchidos com zero.
 - Não existe opção de ignorar proteções.
 - O modo real aborta em timeout/resposta inesperada; não retransmite automaticamente porque isso não foi comprovado seguro no protocolo original.
 
 ## Estado da validação
 
-Foram aprovados 17 testes automatizados e um teste visual completo de seleção, validação e dry run. Nenhuma gravação física foi realizada; funcionamento em hardware real não é alegado.
+Os testes automatizados incluem os limites de tamanho e endereço. Nenhuma gravação física foi realizada para validar esta alteração.
 
 As versões PT-BR e EN podem ser compiladas juntas com:
 
@@ -46,7 +47,7 @@ As versões PT-BR e EN podem ser compiladas juntas com:
 & .\projects\universal-uploader\Build-All.ps1
 ```
 
-Os 17 testes de cada idioma podem ser executados com:
+Os testes de cada idioma podem ser executados com:
 
 ```powershell
 & .\projects\universal-uploader\Run-All-Tests.ps1

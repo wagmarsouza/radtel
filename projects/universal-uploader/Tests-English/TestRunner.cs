@@ -83,12 +83,50 @@ internal static class TestRunner
                 Assert(!IntelHexParser.Parse(path).IsValid, "empty accepted");
             });
 
-            Run("Size differs from original", delegate
+            Run("Invalid vectors are rejected regardless of size", delegate
             {
                 string path = Write(temp, "small.hex", new[] { Record(2, 0, 4, new byte[] { 0x08, 0x00 }), Record(4, 0x2800, 0, new byte[] { 1, 2, 3, 4 }), Record(0, 0, 1, new byte[0]) });
                 HexParseResult value = IntelHexParser.Parse(path);
                 Assert(value.IsValid, "fixture invalid");
-                Assert(!FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "different size accepted");
+                Assert(!FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "invalid vectors accepted");
+            });
+
+            Run("One byte past OEM footprint is accepted", delegate
+            {
+                HexParseResult value = IntelHexParser.Parse(ExtendFirmware(temp, firmware, 1));
+                Assert(value.IsValid, "extended fixture invalid");
+                Assert(value.EndAddress == 0x0803E3DC && value.DataByteCount == 244701, "extension range");
+                Assert(FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "first zero-fill byte rejected");
+                Assert(value.ProtocolImage[244700] == 0xA5, "extended byte missing from writer image");
+            });
+
+            Run("Full 251,904-byte application fits the last packet", delegate
+            {
+                HexParseResult value = IntelHexParser.Parse(ExtendFirmware(temp, firmware, 7204));
+                Assert(value.IsValid, "full-size fixture invalid");
+                Assert(value.EndAddress == 0x0803FFFF && value.DataByteCount == IntelHexParser.ProtocolImageLength, "maximum range");
+                Assert(FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "full image rejected");
+                byte[] last = OriginalProtocol.BuildPacket(value.ProtocolImage, 245 * OriginalProtocol.BlockSize);
+                Assert(last[1026] == 0xA5, "last application byte omitted from final packet");
+            });
+
+            Run("First address beyond the writer image is rejected", delegate
+            {
+                List<string> lines = File.ReadAllLines(firmware).ToList();
+                lines.Insert(lines.Count - 1, Record(2, 0, 4, new byte[] { 0x08, 0x04 }));
+                lines.Insert(lines.Count - 1, Record(1, 0, 0, new byte[] { 0xA5 }));
+                HexParseResult value = IntelHexParser.Parse(Write(temp, "past_end.hex", lines));
+                Assert(value.IsValid, "out-of-range fixture invalid");
+                Assert(!FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "address 0x08040000 accepted");
+            });
+
+            Run("Gap before an extension is rejected", delegate
+            {
+                List<string> lines = File.ReadAllLines(firmware).ToList();
+                lines.Insert(lines.Count - 1, Record(1, 0xE3DD, 0, new byte[] { 0xA5 }));
+                HexParseResult value = IntelHexParser.Parse(Write(temp, "extension_gap.hex", lines));
+                Assert(value.IsValid, "gap fixture invalid");
+                Assert(!FirmwarePolicy.Evaluate(value, RadioModel.Rt1000Pro).CanRealUpdate, "gap accepted");
             });
 
             Run("Path containing spaces", delegate
@@ -185,6 +223,19 @@ internal static class TestRunner
         string path = Path.Combine(root, name);
         File.WriteAllLines(path, lines, Encoding.ASCII);
         return path;
+    }
+
+    private static string ExtendFirmware(string root, string firmware, int extensionLength)
+    {
+        List<string> lines = File.ReadAllLines(firmware).ToList();
+        lines.RemoveAt(lines.Count - 1); // EOF
+        for (int offset = 0; offset < extensionLength; offset += 16)
+        {
+            int count = Math.Min(16, extensionLength - offset);
+            lines.Add(Record(count, 0xE3DC + offset, 0, Enumerable.Repeat((byte)0xA5, count).ToArray()));
+        }
+        lines.Add(Record(0, 0, 1, new byte[0]));
+        return Write(root, "extended_" + extensionLength + ".hex", lines);
     }
 
     private static string Record(int count, int address, int type, byte[] data)

@@ -1,5 +1,5 @@
-﻿Testes executados em 2026-11-24 16:27:45
-Aprovados: 17
+﻿Testes executados em 2026-12-13 00:02:11
+Aprovados: 21
 Falharam: 0
 
 PASS  HEX válido principal
@@ -10,7 +10,11 @@ PASS  Endereçamento estendido
 PASS  Sobreposição de segmentos
 PASS  Endereço incompatível/protegido
 PASS  Arquivo vazio
-PASS  Tamanho diferente do original
+PASS  Vetores inválidos são rejeitados independentemente do tamanho
+PASS  Primeiro byte após OEM é aceito
+PASS  Aplicação completa de 251.904 bytes cabe no último pacote
+PASS  Primeiro endereço além da imagem é rejeitado
+PASS  Lacuna antes da extensão é rejeitada
 PASS  Caminho com espaços
 PASS  Caminho Unicode
 PASS  Integridade dos dados entregues

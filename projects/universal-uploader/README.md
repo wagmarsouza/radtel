@@ -20,13 +20,13 @@ A portable Windows 11 application that validates external Intel HEX firmware, si
 
 ## Safety policy
 
-Real mode remains disabled until the Intel HEX file is internally valid, every byte is inside `0x08002800–0x0803FFFF`, the data footprint matches the verified V1.23 layout, the initial Cortex-M vectors are plausible, and a COM port is selected explicitly.
+Real mode remains disabled until the Intel HEX file is internally valid, its data is contiguous from `0x08002800` through at most `0x0803FFFF` (251,904 bytes), the initial Cortex-M vectors are plausible, and a COM port is selected explicitly. Shorter images retain the original writer's zero-fill behavior.
 
 There is no “ignore safety checks” option. The real transport aborts on timeout or an unexpected response and does not retry critical commands automatically.
 
 ## Download
 
-Use the latest uploader release and choose:
+Use the [uploader-v1.3.0 release](https://github.com/wagmarsouza/radtel/releases/tag/uploader-v1.3.0) and choose:
 
 - `Radtel_RT-1000_Universal_Uploader_PT-BR.exe`
 - `Radtel_RT-1000_Universal_Uploader_EN.exe`
@@ -53,7 +53,7 @@ Both PT-BR and English executables are written to `projects\universal-uploader\R
 & .\projects\universal-uploader\Run-All-Tests.ps1
 ```
 
-Each language suite contains 17 tests and never opens a serial port.
+Each language suite includes boundary tests and never opens a serial port.
 
 ## Verified protocol facts
 

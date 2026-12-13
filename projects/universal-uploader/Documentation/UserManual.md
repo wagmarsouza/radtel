@@ -37,6 +37,6 @@ Use **Copiar log** ou **Exportar log…** para preservar o diagnóstico.
 
 ## Compatibilidade
 
-A política atual aceita somente o footprint comprovado do V1.23: dados contínuos de `0x08002800` a `0x0803E3DB`, dentro da imagem de 251.904 bytes. A Radtel publica V1.23 conjuntamente para RT-1000 e RT-1000PRO em <https://www.radtels.com/pages/software-download>.
+A política aceita dados contínuos desde `0x08002800` até no máximo `0x0803FFFF` (251.904 bytes). O gravador envia sempre 246 blocos de 1.024 bytes; a parte não representada no HEX é preenchida com zeros, como no original. O arquivo V1.23 de referência termina em `0x0803E3DB`, deixando 7.204 bytes utilizáveis na imagem enviada. A Radtel publica V1.23 conjuntamente para RT-1000 e RT-1000PRO em <https://www.radtels.com/pages/software-download>.
 
-Arquivos válidos, mas com outro layout, podem ser simulados e são bloqueados no modo real.
+Arquivos com lacunas, dados fora dessa faixa ou vetores iniciais inválidos podem ser simulados e são bloqueados no modo real. Espaço físico além de `0x08040000` e a capacidade do bootloader para gravá-lo ainda não foram comprovados.

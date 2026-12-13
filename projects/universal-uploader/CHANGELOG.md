@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 — 2026-12-13
+
+- Accept contiguous Intel HEX application data from `0x08002800` through `0x0803FFFF`, up to the original writer's 251,904-byte image.
+- Preserve zero-fill for shorter files and the original 246-block serial sequence.
+- Add boundary tests for the first byte beyond OEM, the final byte of the image, an out-of-range byte, and gaps; 21/21 tests pass in each language.
+- Keep the radio-resident bootloader unchanged; capacity beyond `0x08040000` remains unverified.
+
 ## 1.2.0 — 2026-11-27
 
 - Moved the uploader into the shared Radtel tools repository structure.

@@ -1,5 +1,5 @@
-﻿Tests executed at 2026-11-27 09:04:25
-Passed: 17
+﻿Tests executed at 2026-12-13 00:02:24
+Passed: 21
 Failed: 0
 
 PASS  Primary valid HEX
@@ -10,7 +10,11 @@ PASS  Extended addressing
 PASS  Overlapping segments
 PASS  Incompatible/protected address
 PASS  Empty file
-PASS  Size differs from original
+PASS  Invalid vectors are rejected regardless of size
+PASS  One byte past OEM footprint is accepted
+PASS  Full 251,904-byte application fits the last packet
+PASS  First address beyond the writer image is rejected
+PASS  Gap before an extension is rejected
 PASS  Path containing spaces
 PASS  Unicode path
 PASS  Writer payload integrity
