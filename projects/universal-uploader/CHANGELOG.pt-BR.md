@@ -5,7 +5,7 @@
 - Aceita dados Intel HEX contínuos de `0x08002800` até `0x0803FFFF`, limite de 251.904 bytes da imagem enviada pelo gravador original.
 - Preserva o preenchimento com zeros para arquivos menores e a sequência serial original de 246 blocos.
 - Inclui testes para o primeiro byte após o OEM, o último byte da imagem, endereço fora da faixa e lacunas; 21/21 testes aprovados em cada idioma.
-- O bootloader residente no rádio permanece intacto; capacidade além de `0x08040000` não comprovada.
+- O bootloader residente no rádio permanece intacto. A marcação do MCU informada pelo proprietário identifica um AT32F423RCT7-7; seus 256 KB de flash interna terminam em `0x0803FFFF`, exatamente no fim da imagem de 246 blocos.
 
 ## 1.2.0 — 2026-11-27
 
