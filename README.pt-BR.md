@@ -1,6 +1,6 @@
-# Ferramentas comunitárias para Radtel RT-1000 / RT-1000 Pro
+# Ferramentas comunitárias para Radtel RT-1000 / RT-1000 Pro / RT-950 Pro
 
-Ferramentas independentes e offline para Windows destinadas à inspeção e ao trabalho com firmwares do Radtel RT-1000 / RT-1000 Pro.
+Ferramentas independentes e offline para Windows destinadas à inspeção e ao trabalho com firmwares do Radtel RT-1000 / RT-1000 Pro, além de firmwares modificados pela comunidade para o RT-1000 Pro e o RT-950 Pro.
 
 [English](README.md)
 
@@ -18,6 +18,10 @@ Analisa estaticamente pacotes executáveis sem executá-los, extrai candidatos I
 
 Firmwares modificados para o RT-1000 Pro estão publicados como `.bin` / `.hex` para download em [Releases](https://github.com/wagmarsouza/radtel/releases) - veja [**RT-1000 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/firmware-mods-v1): RX/sintonia 18-999 MHz, TX em DSB/AM, potência em 3 níveis, RX cross-band e opções de tela. Grave com o Universal Uploader acima; cada arquivo traz seu SHA-256.
 
+## Firmwares modificados (RT-950 Pro)
+
+Firmwares modificados pela comunidade para o **RT-950 Pro** (fábrica V0.30) são entregues como dois patches — veja [`projects/rt950-pro-firmware-mods/`](projects/rt950-pro-firmware-mods/README.pt-BR.md) e a versão [**RT-950 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v1): RX/TX amplo 18–999 MHz, airband (108–136 MHz) sem forçar AM, TX em SSB via DSB-AM de portadora reduzida, rótulos FM/AM/SSB no VFO e um toggle AIRTOG opcional (ligar + `0`) que habilita o TX na airband com um ícone de avião. Entregue em `.BTF` / `.bin`; cada arquivo traz seu SHA-256.
+
 ## Política do repositório
 
 - Executáveis originais do fabricante, firmwares extraídos, dumps privados e ferramentas de terceiros nunca são publicados.
@@ -29,6 +33,8 @@ Firmwares modificados para o RT-1000 Pro estão publicados como `.bin` / `.hex` 
 
 - Uploader: `uploader-vX.Y.Z`
 - Extrator: `extractor-vX.Y.Z`
+- Firmwares modificados (RT-1000 Pro): `firmware-mods-v1`
+- Firmwares modificados (RT-950 Pro): `rt950-firmware-mods-v1`
 
 ## Aviso
 

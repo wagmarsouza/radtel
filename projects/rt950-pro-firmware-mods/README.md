@@ -1,0 +1,49 @@
+# RT-950 Pro — Firmware mods (airband + modes)
+
+Community firmware build for the **Radtel RT-950 Pro** (factory **V0.30**), produced by static reverse engineering. It is delivered as **two patches** over the factory image. Each patch is a full flashable image in `.BTF` (flasher container) and `.bin` (raw image, 398,336 bytes, base `0x08003000`).
+
+**Patch 1 + Patch 2's AIRTOG layer together form the final canonical build.** Flashing **Patch 2** gives everything (it already contains Patch 1 plus the AIRTOG airband-TX layer); **Patch 1** is the same build with airband TX and the AIRTOG indicator removed.
+
+## Patches
+
+| Patch | What it does |
+|---|---|
+| **Patch 1 — BASE** (`PATCH1_BASE_RX18-999_TXexcetoAIR`) | RX open **18–999 MHz** in AM/FM/SSB (airband RX included); TX open **18–999 MHz except the airband 108–136 MHz** (airband TX blocked); correct **FM / AM / SSB** mode labels on each VFO; SSB TX via reduced-carrier DSB-AM. **No AIRTOG, no airplane icon.** |
+| **Patch 2 — AIRTOG** (`PATCH2_AIRTOG_airbandTX`) | Everything in Patch 1 **plus** the **AIRTOG** toggle: **power-on + `0`** enables airband (108–136 MHz) TX in all modes, shows an **airplane icon** in the status bar and an **AIR ON / OFF** splash, and the state persists across reboots. This is the **final canonical** image. |
+
+### Feature detail
+
+- **Wide RX/TX 18–999 MHz.** The factory band limits are opened for RX/tuning and TX. In Patch 1 the airband (108–136 MHz) is the only TX-blocked range; in Patch 2 it is TX-enabled only while AIRTOG is ON.
+- **Airband no longer forced to AM.** On 108–136 MHz the radio followed a forced-AM path; both patches make RX and TX follow the channel's real modulation (FM / AM / SSB).
+- **VFO mode labels.** The factory display showed only "AM"; FM and SSB labels now appear above the frequency on each of the 3 VFOs, driven by the channel's real modulation.
+- **SSB TX — reduced-carrier DSB-AM (honest).** The BK4829 cannot generate true single-sideband. SSB TX here is amplitude modulation with the carrier bias halved (≈ −6 dBc residual carrier). It is **double-sideband with residual carrier**, intelligible on an SSB receiver but not a clean SSB signal. The carrier cannot be fully suppressed without a phase arm, which this chip cannot do cleanly.
+- **Airplane icon position (Patch 2).** The icon sits in the free slot on the **left** of the top bar, between the **GPS** icon and the **Crossband-Repeat** icon, so it does not overlap any existing icon (GPS, Crossband-Repeat, RPT-Speaker, Bluetooth, power-saving, battery).
+
+## Files
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `RT950_OEM_V0.30_PATCH1_BASE_RX18-999_TXexcetoAIR.BTF` | 399,360 B | `28f6f3a80da8f2e66dfdca3abb46844ed068612472107192e39be79e600be67a` |
+| `RT950_OEM_V0.30_PATCH1_BASE_RX18-999_TXexcetoAIR.bin` | 398,336 B | `60eff84c2ee6b427c38b5708bf10f3284472dd4c3813af55108d0982f08eaf99` |
+| `RT950_OEM_V0.30_PATCH2_AIRTOG_airbandTX.BTF` | 399,360 B | `be35566355e8ebdbca73fadd928f5177edf245158db0489df69bcbd4df669af8` |
+| `RT950_OEM_V0.30_PATCH2_AIRTOG_airbandTX.bin` | 398,336 B | `91e9b66eb5a223b9ee54fb95ae61bcf3e03b8358605191ef8bb4829a3cd1d4db` |
+
+The same `.BTF` files are attached to [**RT-950 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v1) under Releases.
+
+## Validation (honest)
+
+- **Anti-brick (emulation).** The boot path of every image is **byte-identical** to the known-good base image, verified by differential boot emulation. The mod lives entirely in a free flash region above the factory image; the boot/OEM path is untouched.
+- **RF, audio and display are bench facts.** Wide RX/TX, the reduced-carrier SSB TX, the airband behaviour, the VFO labels and the airplane icon were confirmed on the owner's radio. Emulation only proves anti-brick and logic, never the signal on the antenna.
+- Patch 1 and Patch 2 differ only in the AIRTOG layer; the SSB modulation and all other features are identical between them.
+
+## How to flash
+
+Use the RT-950 Pro flasher with the `.BTF` file. **Verify the SHA-256 before flashing.** Flashing is the responsibility of the person who flashes and transmits.
+
+## Revert
+
+Reflash the original factory firmware (**V0.30**). Nothing here is permanent.
+
+## Disclaimer
+
+Study / reverse-engineering project for owners of their own radio. Not affiliated with Radtel. No warranty. Transmitting outside your licence / authorised band is illegal in most countries — use is the sole responsibility of whoever flashes and transmits.

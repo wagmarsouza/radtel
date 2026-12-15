@@ -1,6 +1,6 @@
-# Radtel RT-1000 / RT-1000 Pro Community Tools
+# Radtel RT-1000 / RT-1000 Pro / RT-950 Pro Community Tools
 
-Independent, offline Windows tools for inspecting and working with Radtel RT-1000 / RT-1000 Pro firmware.
+Independent, offline Windows tools for inspecting and working with Radtel RT-1000 / RT-1000 Pro firmware, plus community firmware mods for the RT-1000 Pro and the RT-950 Pro.
 
 [Português (Brasil)](README.pt-BR.md)
 
@@ -18,6 +18,10 @@ Performs static analysis of Windows updater packages without executing them, ext
 
 Community-built firmware mods for the RT-1000 Pro are published as downloadable `.bin` / `.hex` under [Releases](https://github.com/wagmarsouza/radtel/releases) - see [**RT-1000 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/firmware-mods-v1): wide 18-999 MHz RX/tuning, DSB/AM TX, 3-level TX power, cross-band RX, and display options. Flash them with the Universal Uploader above; each file lists its SHA-256.
 
+## Firmware mods (RT-950 Pro)
+
+Community-built firmware mods for the **RT-950 Pro** (factory V0.30) are delivered as two patches — see [`projects/rt950-pro-firmware-mods/`](projects/rt950-pro-firmware-mods/README.md) and the [**RT-950 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v1) release: wide 18–999 MHz RX/TX, airband (108–136 MHz) no longer forced to AM, reduced-carrier DSB-AM SSB TX, FM/AM/SSB VFO labels, and an optional AIRTOG toggle (power-on + `0`) that enables airband TX with an airplane icon. Delivered as `.BTF` / `.bin`; each file lists its SHA-256.
+
 ## Repository policy
 
 - Original manufacturer executables, extracted firmware, private analysis dumps, and third-party tools are never published.
@@ -29,6 +33,8 @@ Community-built firmware mods for the RT-1000 Pro are published as downloadable 
 
 - Uploader: `uploader-vX.Y.Z`
 - Extractor: `extractor-vX.Y.Z`
+- Firmware mods (RT-1000 Pro): `firmware-mods-v1`
+- Firmware mods (RT-950 Pro): `rt950-firmware-mods-v1`
 
 ## Disclaimer
 
