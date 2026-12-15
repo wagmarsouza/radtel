@@ -19,16 +19,18 @@ Build comunitário de firmware para o **Radtel RT-950 Pro** (fábrica **V0.30**)
 - **Airband não força mais AM.** Em 108–136 MHz o rádio seguia um caminho que forçava AM; ambos os patches fazem RX e TX seguirem a modulação real do canal (FM / AM / SSB).
 - **Rótulos de modo no VFO.** A tela de fábrica só mostrava "AM"; agora FM e SSB aparecem acima da frequência em cada um dos 3 VFOs, pela modulação real do canal.
 - **TX em SSB — DSB-AM com portadora reduzida (honesto).** O BK4829 não gera SSB verdadeiro. O TX em SSB aqui é modulação de amplitude com o bias da portadora pela metade (≈ −6 dBc de portadora residual). É **banda dupla com portadora residual**, inteligível num receptor SSB, mas não é um sinal SSB limpo. A portadora não pode ser suprimida totalmente sem um braço de fase, que este chip não faz de forma limpa.
-- **Posição do ícone do avião (Patch 2).** O ícone fica no vão livre à **esquerda** da barra superior, entre o ícone de **GPS** e o de **Crossband-Repeat**, sem sobrepor nenhum ícone existente (GPS, Crossband-Repeat, RPT-Speaker, Bluetooth, economia de energia, bateria).
+- **Posição do ícone do avião (Patch 2).** O ícone fica no vão livre à **direita do ícone de Bluetooth** na barra superior (antes do ícone de economia de energia), sem sobrepor nenhum ícone existente (GPS, Crossband-Repeat, RPT-Speaker, Bluetooth, economia de energia, bateria) nem a hora do GPS travado.
 
 ## Arquivos
 
 | Arquivo | Tamanho | SHA-256 |
 |---|---|---|
-| `RT950_OEM_V0.30_PATCH1_BASE_RX18-999_TXexcetoAIR.BTF` | 399.360 B | `28f6f3a80da8f2e66dfdca3abb46844ed068612472107192e39be79e600be67a` |
-| `RT950_OEM_V0.30_PATCH1_BASE_RX18-999_TXexcetoAIR.bin` | 398.336 B | `60eff84c2ee6b427c38b5708bf10f3284472dd4c3813af55108d0982f08eaf99` |
-| `RT950_OEM_V0.30_PATCH2_AIRTOG_airbandTX.BTF` | 399.360 B | `be35566355e8ebdbca73fadd928f5177edf245158db0489df69bcbd4df669af8` |
-| `RT950_OEM_V0.30_PATCH2_AIRTOG_airbandTX.bin` | 398.336 B | `91e9b66eb5a223b9ee54fb95ae61bcf3e03b8358605191ef8bb4829a3cd1d4db` |
+| `RT950_OEM_V0.30_PATCH1_BASE_RX18-999_TXexcetoAIR.BTF` | 399.360 B | `30ccb8e6cead0542d41abffc55c154904bcd0faddb32fd1d95a469a920006eaf` |
+| `RT950_OEM_V0.30_PATCH1_BASE_RX18-999_TXexcetoAIR.bin` | 398.336 B | `ea586663730f21c9a3696865f199d532ad41f20bb38b0546b4e948de5320c76a` |
+| `RT950_OEM_V0.30_PATCH2_AIRTOG_airbandTX.BTF` | 399.360 B | `b8b5a8ea470b492dfe1aca5085f9d6e69372d80ddee9468ab5acf1cfd102e869` |
+| `RT950_OEM_V0.30_PATCH2_AIRTOG_airbandTX.bin` | 398.336 B | `df4b9ccec6b2ef48028e75c8e8be0b52ea852ad97a5e868363cd5347e9b59e9a` |
+| `RT950_OEM_V0.30_v17_FINAL_CBA_SSBdiv2_CANONICO.BTF` (= Patch 2) | 399.360 B | `b8b5a8ea470b492dfe1aca5085f9d6e69372d80ddee9468ab5acf1cfd102e869` |
+| `RT950_OEM_V0.30_v17_FINAL_CBA_SSBdiv2_CANONICO.bin` (= Patch 2) | 398.336 B | `df4b9ccec6b2ef48028e75c8e8be0b52ea852ad97a5e868363cd5347e9b59e9a` |
 
 Os mesmos arquivos `.BTF` estão anexados em [**RT-950 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v1) na seção Releases.
 
