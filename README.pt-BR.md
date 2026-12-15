@@ -4,7 +4,9 @@ Ferramentas independentes e offline para Windows destinadas à inspeção e ao t
 
 [English](README.md)
 
-## Projetos
+## Ferramentas Windows (RT-1000 / RT-1000 Pro)
+
+Estes dois aplicativos de desktop são **somente para o RT-1000 / RT-1000 Pro**. Para o conteúdo do RT-950 Pro, veja a seção de firmwares modificados mais abaixo.
 
 ### [Universal Firmware Uploader](projects/universal-uploader/README.pt-BR.md)
 

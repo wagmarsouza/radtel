@@ -4,7 +4,9 @@ Independent, offline Windows tools for inspecting and working with Radtel RT-100
 
 [Português (Brasil)](README.pt-BR.md)
 
-## Projects
+## Windows tools (RT-1000 / RT-1000 Pro)
+
+These two desktop applications are for the **RT-1000 / RT-1000 Pro** only. For RT-950 Pro content see the firmware-mods section below.
 
 ### [Universal Firmware Uploader](projects/universal-uploader/README.md)
 
