@@ -11,6 +11,8 @@ Build comunitário de firmware para o **Radtel RT-950 Pro** (fábrica **V0.30**)
 | **Patch 1 — BASE** (`PATCH1_BASE_RX18-999_TXexcetoAIR`) | RX aberto **18–999 MHz** em AM/FM/SSB (inclui RX na airband); TX aberto **18–999 MHz exceto a airband 108–136 MHz** (TX na airband bloqueado); rótulos de modo **FM / AM / SSB** corretos em cada VFO; TX em SSB via DSB-AM com portadora reduzida. **Sem AIRTOG, sem ícone do avião.** |
 | **Patch 2 — AIRTOG** (`PATCH2_AIRTOG_airbandTX`) | Tudo do Patch 1 **mais** o toggle **AIRTOG**: **ligar + `0`** habilita o TX na airband (108–136 MHz) em todos os modos, mostra um **ícone de avião** na barra de status e um splash **AIR ON / OFF**, e o estado persiste entre reinícios. É a imagem **canônica final**. |
 
+> **Para habilitar o TX na airband (Patch 2 / AIRTOG):** ligue o rádio segurando a tecla **`0`** (**ligar + `0`**) para alternar o AIRTOG. Com ele LIGADO, o TX na airband (108–136 MHz) fica habilitado em todos os modos, o ícone do avião aparece e um splash **AIR ON / OFF** é mostrado; o estado persiste entre reinícios. O Patch 1 não tem TX na airband nem o toggle.
+
 ### Detalhe das funções
 
 - **RX/TX amplo 18–999 MHz.** Os limites de faixa de fábrica são abertos para RX/sintonia e TX. No Patch 1 a airband (108–136 MHz) é a única faixa com TX bloqueado; no Patch 2 ela só transmite com o AIRTOG LIGADO.

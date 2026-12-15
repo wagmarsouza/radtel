@@ -11,6 +11,8 @@ Community firmware build for the **Radtel RT-950 Pro** (factory **V0.30**), prod
 | **Patch 1 — BASE** (`PATCH1_BASE_RX18-999_TXexcetoAIR`) | RX open **18–999 MHz** in AM/FM/SSB (airband RX included); TX open **18–999 MHz except the airband 108–136 MHz** (airband TX blocked); correct **FM / AM / SSB** mode labels on each VFO; SSB TX via reduced-carrier DSB-AM. **No AIRTOG, no airplane icon.** |
 | **Patch 2 — AIRTOG** (`PATCH2_AIRTOG_airbandTX`) | Everything in Patch 1 **plus** the **AIRTOG** toggle: **power-on + `0`** enables airband (108–136 MHz) TX in all modes, shows an **airplane icon** in the status bar and an **AIR ON / OFF** splash, and the state persists across reboots. This is the **final canonical** image. |
 
+> **Enabling airband TX (Patch 2 / AIRTOG):** turn the radio on while holding **`0`** (**power-on + `0`**) to toggle AIRTOG. When ON, airband (108–136 MHz) TX is enabled in all modes, the airplane icon appears and an **AIR ON / OFF** splash is shown; the state persists across reboots. Patch 1 has no airband TX and no toggle.
+
 ### Feature detail
 
 - **Wide RX/TX 18–999 MHz.** The factory band limits are opened for RX/tuning and TX. In Patch 1 the airband (108–136 MHz) is the only TX-blocked range; in Patch 2 it is TX-enabled only while AIRTOG is ON.
