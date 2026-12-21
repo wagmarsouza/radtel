@@ -1,7 +1,9 @@
 {
   "device": "Radtel RT-950 Pro",
   "dump": "2026-12-21",
-  "excluido": "firmware/aplicacao 0x08003000..0x080641EC",
+  "alinhado_ao_mapa": "MAPA_REGIOES_E_CHUNKS.md (dump_total_20261221_183017)",
+  "firmware_excluido": "imagem BTF 0x08003000..0x080637FF",
+  "nao_incluidos": "system_boot_rom, uid_96bit, user_system_data, flash_size_register (identificadores/ROM de sistema)",
   "setores": [
     {
       "file": "bootloader.bin",
@@ -9,31 +11,23 @@
       "addr": "0x08000000",
       "bytes": 12288,
       "sha256": "887129f739d3a48f6c686501288e20549da221546cf9dab46a40a6ce64310607",
-      "descricao": "bootloader OEM (codigo)"
+      "descricao": "bootloader OEM (12KB antes da aplicacao)"
     },
     {
-      "file": "dados_pos_app_08064800.bin",
+      "file": "dados_fora_btf_08063800.bin",
       "fonte": "flash_interna",
-      "addr": "0x08064800",
-      "bytes": 4096,
-      "sha256": "d6679aad050ab9cdd551a50808b7d872ceb7a128abe9b85fbae5d7ef3cd78229",
-      "descricao": "dados pos-app (padrao de badge/icone; incerto)"
+      "addr": "0x08063800",
+      "bytes": 8192,
+      "sha256": "7c0cf34a490cb4a73662752577d841830112d5f5044690c8f5ba54dadeb049a6",
+      "descricao": "bytes gravados fora da imagem BTF (origem nao estabelecida)"
     },
     {
-      "file": "codigo_secundario_08068000.bin",
+      "file": "dados_fora_btf_08068000.bin",
       "fonte": "flash_interna",
       "addr": "0x08068000",
-      "bytes": 4096,
-      "sha256": "14e5b4150467705e561688a7231877fdd4aa4065f0e9643e5cd647875dde2e48",
-      "descricao": "codigo ARM secundario"
-    },
-    {
-      "file": "fontes_internas.bin",
-      "fonte": "flash_interna",
-      "addr": "0x08069000",
-      "bytes": 258048,
-      "sha256": "03627a92b30d23df199ded3598a0b5d460903b5cc75bfed5e1ae66e2486fb801",
-      "descricao": "fontes/bitmaps internos (~252KB)"
+      "bytes": 262144,
+      "sha256": "b1730e60e7daed1d3aa224ef609a6ed59736bfa8a4d6c12c156d7ebf0bdd2a36",
+      "descricao": "bytes gravados fora da imagem BTF (origem nao estabelecida; ~256KB)"
     },
     {
       "file": "canais.bin",
@@ -41,39 +35,47 @@
       "addr": "0x00000000",
       "bytes": 20480,
       "sha256": "d44679532e07b3a80b38053da3eaa8edbaada83546cb7108b4440511548c19a9",
-      "descricao": "canais (ex.: 777-1..777-7)"
+      "descricao": "canais (atribuicao V0.27: 990 x 32B em 0x0..0x7BBF)"
     },
     {
-      "file": "zonas.bin",
+      "file": "vfo_config.bin",
       "fonte": "spi_externo",
       "addr": "0x00008000",
       "bytes": 20480,
       "sha256": "aea13495e9cff721fe928edaa997f37a13177d8d0667d4e70e83c2219cbc8df0",
-      "descricao": "zonas (ZoneOne..ZoneTen)"
+      "descricao": "VFO A/B/C + Configuracoes (atribuicao V0.27); strings ZoneOne..Ten"
     },
     {
-      "file": "aprs_config.bin",
+      "file": "aprs.bin",
       "fonte": "spi_externo",
       "addr": "0x0000E000",
       "bytes": 4096,
       "sha256": "02470fe19dbb9494753c634b69a2b5051618a1d67a38afff2d5378bf5b819322",
-      "descricao": "config APRS (NOCALL/WIDE1/WIDE2)"
+      "descricao": "config APRS (NOCALL/WIDE1/WIDE2) [empirico]"
     },
     {
-      "file": "calibracao_apc.bin",
+      "file": "calibracao_fabrica.bin",
       "fonte": "spi_externo",
       "addr": "0x0000F000",
-      "bytes": 8192,
-      "sha256": "37a155b04b357c35a593b3dfc89a8b794cc9814d025e6d9f202632d846e74197",
-      "descricao": "CALIBRACAO APC/potencia (tabelas L/M/H por banda/freq)"
+      "bytes": 4096,
+      "sha256": "d6f6346420c459a5feb54fdcbeef5f2894565b167647e0b15e413d24729728cd",
+      "descricao": "CALIBRACAO de fabrica (APC/potencia L/M/H por banda/freq) 0xF000..0xFFFF"
     },
     {
-      "file": "aprs_beacons_status.bin",
+      "file": "dados_010000.bin",
+      "fonte": "spi_externo",
+      "addr": "0x00010000",
+      "bytes": 4096,
+      "sha256": "0dcd8aa8b4023e853a33db41306435a101743a86e38ae92be9591b9aa4702cb4",
+      "descricao": "dados apos a calibracao (origem nao estabelecida)"
+    },
+    {
+      "file": "aprs_beacons.bin",
       "fonte": "spi_externo",
       "addr": "0x00012000",
       "bytes": 8192,
       "sha256": "27826b85cf2b36acb435c576874d9ef180d6308c653775f9e23faf3410030dac",
-      "descricao": "beacons/status APRS (Off duty, etc.)"
+      "descricao": "beacons/status APRS (Off duty, etc.) [empirico]"
     },
     {
       "file": "config_080000.bin",
@@ -84,20 +86,20 @@
       "descricao": "config pequena"
     },
     {
-      "file": "dados_08F000.bin",
+      "file": "imagem_abertura.bin",
       "fonte": "spi_externo",
       "addr": "0x0008F000",
       "bytes": 159744,
       "sha256": "3e2db64970aeb7e2a8e20fbc1a6cad69acc39c4aabdc263e6c4376ff4b9f9d7e",
-      "descricao": "dados/bitmaps (~157KB; incerto)"
+      "descricao": "imagem de abertura RGB565 (splash 240x320 em 0x90000..0xB57FF)"
     },
     {
-      "file": "fontes_spi.bin",
+      "file": "fontes_glifos.bin",
       "fonte": "spi_externo",
       "addr": "0x000E0000",
       "bytes": 1003520,
       "sha256": "4a946c885033ac628ed8d2f67fe40d68c3644b28bf4a7036f6d585cd88d6ea8d",
-      "descricao": "fontes/bitmaps SPI (~1MB)"
+      "descricao": "bloco de fontes/glifos (~1MB)"
     }
   ]
 }
