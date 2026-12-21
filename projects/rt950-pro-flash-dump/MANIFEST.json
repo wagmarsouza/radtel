@@ -1,0 +1,103 @@
+{
+  "device": "Radtel RT-950 Pro",
+  "dump": "2026-12-21",
+  "excluido": "firmware/aplicacao 0x08003000..0x080641EC",
+  "setores": [
+    {
+      "file": "bootloader.bin",
+      "fonte": "flash_interna",
+      "addr": "0x08000000",
+      "bytes": 12288,
+      "sha256": "887129f739d3a48f6c686501288e20549da221546cf9dab46a40a6ce64310607",
+      "descricao": "bootloader OEM (codigo)"
+    },
+    {
+      "file": "dados_pos_app_08064800.bin",
+      "fonte": "flash_interna",
+      "addr": "0x08064800",
+      "bytes": 4096,
+      "sha256": "d6679aad050ab9cdd551a50808b7d872ceb7a128abe9b85fbae5d7ef3cd78229",
+      "descricao": "dados pos-app (padrao de badge/icone; incerto)"
+    },
+    {
+      "file": "codigo_secundario_08068000.bin",
+      "fonte": "flash_interna",
+      "addr": "0x08068000",
+      "bytes": 4096,
+      "sha256": "14e5b4150467705e561688a7231877fdd4aa4065f0e9643e5cd647875dde2e48",
+      "descricao": "codigo ARM secundario"
+    },
+    {
+      "file": "fontes_internas.bin",
+      "fonte": "flash_interna",
+      "addr": "0x08069000",
+      "bytes": 258048,
+      "sha256": "03627a92b30d23df199ded3598a0b5d460903b5cc75bfed5e1ae66e2486fb801",
+      "descricao": "fontes/bitmaps internos (~252KB)"
+    },
+    {
+      "file": "canais.bin",
+      "fonte": "spi_externo",
+      "addr": "0x00000000",
+      "bytes": 20480,
+      "sha256": "d44679532e07b3a80b38053da3eaa8edbaada83546cb7108b4440511548c19a9",
+      "descricao": "canais (ex.: 777-1..777-7)"
+    },
+    {
+      "file": "zonas.bin",
+      "fonte": "spi_externo",
+      "addr": "0x00008000",
+      "bytes": 20480,
+      "sha256": "aea13495e9cff721fe928edaa997f37a13177d8d0667d4e70e83c2219cbc8df0",
+      "descricao": "zonas (ZoneOne..ZoneTen)"
+    },
+    {
+      "file": "aprs_config.bin",
+      "fonte": "spi_externo",
+      "addr": "0x0000E000",
+      "bytes": 4096,
+      "sha256": "02470fe19dbb9494753c634b69a2b5051618a1d67a38afff2d5378bf5b819322",
+      "descricao": "config APRS (NOCALL/WIDE1/WIDE2)"
+    },
+    {
+      "file": "calibracao_apc.bin",
+      "fonte": "spi_externo",
+      "addr": "0x0000F000",
+      "bytes": 8192,
+      "sha256": "37a155b04b357c35a593b3dfc89a8b794cc9814d025e6d9f202632d846e74197",
+      "descricao": "CALIBRACAO APC/potencia (tabelas L/M/H por banda/freq)"
+    },
+    {
+      "file": "aprs_beacons_status.bin",
+      "fonte": "spi_externo",
+      "addr": "0x00012000",
+      "bytes": 8192,
+      "sha256": "27826b85cf2b36acb435c576874d9ef180d6308c653775f9e23faf3410030dac",
+      "descricao": "beacons/status APRS (Off duty, etc.)"
+    },
+    {
+      "file": "config_080000.bin",
+      "fonte": "spi_externo",
+      "addr": "0x00080000",
+      "bytes": 4096,
+      "sha256": "bbe8eea854f3cf779074601a9d0e59b59df8f6490da0864f12b9de249e7f9efe",
+      "descricao": "config pequena"
+    },
+    {
+      "file": "dados_08F000.bin",
+      "fonte": "spi_externo",
+      "addr": "0x0008F000",
+      "bytes": 159744,
+      "sha256": "3e2db64970aeb7e2a8e20fbc1a6cad69acc39c4aabdc263e6c4376ff4b9f9d7e",
+      "descricao": "dados/bitmaps (~157KB; incerto)"
+    },
+    {
+      "file": "fontes_spi.bin",
+      "fonte": "spi_externo",
+      "addr": "0x000E0000",
+      "bytes": 1003520,
+      "sha256": "4a946c885033ac628ed8d2f67fe40d68c3644b28bf4a7036f6d585cd88d6ea8d",
+      "descricao": "fontes/bitmaps SPI (~1MB)"
+    }
+  ]
+}
