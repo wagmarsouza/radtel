@@ -51,6 +51,22 @@ Newer builds are attached to the [**RT-950 Pro firmware mods v2**](https://githu
 
 The SHA-256 of every v2 file is in `SHA256SUMS_v2.txt`, attached to the release.
 
+## Release v3 — Improved AM TX (9-mode canonical)
+
+The current **9-mode canonical** is `RT950_OEM_V0.30_v18_9MODOS_AM_MELHORADO`, attached to the [**RT-950 Pro firmware mods v3**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v3) release. It keeps the band behavior and the nine modes (FM AM SSB WFM NFM BYP RAW CW FSK) of the earlier 9-mode builds, and replaces the shallow AM TX with a **genuinely modulated, deep AM**.
+
+- **Deep AM TX via a software loop.** The BK4829 has no AM modulator, so stock AM TX is weak. This build runs a timer ISR that reads the microphone and **PWM-chops the PA** to modulate the carrier amplitude — real amplitude modulation. The resting carrier sits near the chop's practical ceiling (~84% duty) for power, the modulation depth is tuned so voice peaks swing deep without over-modulating, and the level follows the voice dynamically (a slow peak tracker) so the AM **"breathes"** between loud and soft, closer to the RT-1000 Pro's AM. A small PA-drive (APC) boost is applied as well.
+- **SSB / DSB.** As before, the chip cannot do true single-sideband; the SSB (mode 2) path uses the same amplitude engine with the carrier bias halved (reduced-carrier DSB-AM, ≈ −6 dBc). Intelligible on an SSB receiver, not a clean SSB signal.
+- **Band / modes / icon** are inherited from the earlier builds (RX 18–999 MHz; TX 18–999 MHz except the airband 108–136 MHz unless AIRTOG is on; per-VFO mode labels; airplane icon).
+- **Known limitation.** The end-of-TX **roger tone is currently audible only on an FM receiver** (the native tone is FM). An AM-modulated roger for AM/SSB receivers is a work in progress and is **not** in this build.
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `RT950_OEM_V0.30_v18_9MODOS_AM_MELHORADO.BTF` | 403,456 B | `77756f4b8dc3f631c0d02b92e9ae643b139073cd033e138234e818135d3b7b66` |
+| `RT950_OEM_V0.30_v18_9MODOS_AM_MELHORADO.bin` | 402,432 B | `9c2ea78719da72072294d118935f864ff61cbfed12504f00536e0c8f5ed007fa` |
+
+The AM TX depth/power and the mode behavior were **bench-tested on the owner's radio** (real, nuanced AM in AM and reduced-carrier DSB in SSB). The SHA-256 of every v3 file is in `SHA256SUMS_v3.txt`, attached to the release.
+
 ## Validation (honest)
 
 - **Anti-brick (emulation).** The boot path of every image is **byte-identical** to the known-good base image, verified by differential boot emulation. The mod lives entirely in a free flash region above the factory image; the boot/OEM path is untouched.
