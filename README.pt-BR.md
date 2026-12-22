@@ -24,10 +24,15 @@ Firmwares modificados para o RT-1000 Pro estão publicados como `.bin` / `.hex` 
 
 Firmwares modificados pela comunidade para o **RT-950 Pro** (fábrica V0.30) são entregues como dois patches — veja [`projects/rt950-pro-firmware-mods/`](projects/rt950-pro-firmware-mods/README.pt-BR.md) e a versão [**RT-950 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v1): RX/TX amplo 18–999 MHz, airband (108–136 MHz) sem forçar AM, TX em SSB via DSB-AM de portadora reduzida, rótulos FM/AM/SSB no VFO e um toggle AIRTOG opcional (ligar + `0`) que habilita o TX na airband com um ícone de avião. Entregue em `.BTF` / `.bin`; cada arquivo traz seu SHA-256.
 
+## Capturas dos aparelhos
+
+- [Captura serial completa do RT-1000 Pro](projects/rt1000-pro-full-dump/README.pt-BR.md): flash principal do MCU, flash SPI externa, SRAM, memória de boot e campos de sistema do AT32, além de registros selecionados. Inclui mapa e manifesto SHA-256. A imagem do MCU contém o loader de dump instalado.
+- [Setores da flash do RT-950 Pro](projects/rt950-pro-flash-dump/README.md): setores selecionados das flashes interna e externa, com manifesto próprio; aplicação e identificadores não incluídos.
+
 ## Política do repositório
 
-- Executáveis originais do fabricante, firmwares extraídos, dumps privados e ferramentas de terceiros nunca são publicados.
-- O único firmware rastreado é o arquivo de teste explicitamente autorizado `projects/universal-uploader/Firmware/V1_23_261016_TESTE.hex`.
+- As capturas de aparelhos indicadas acima foram publicadas para pesquisa. Os respectivos README informam exatamente quais regiões e identificadores estão incluídos.
+- Executáveis originais do atualizador do fabricante e arquivos de análise privados não relacionados ficam fora do repositório.
 - Os executáveis dos aplicativos são gerados pelo GitHub Actions e anexados às versões, sem serem armazenados no código-fonte.
 - As duas ferramentas funcionam offline e não possuem telemetria.
 

@@ -1,0 +1,189 @@
+{
+  "loader": "RT1KPRO1",
+  "port": "COM3",
+  "baud": 115200,
+  "spi_capacity_hint": 4194304,
+  "regions": {
+    "flash_interna_mcu.bin": {
+      "address": "0x08000000",
+      "expected_bytes": 262144,
+      "command": "MEMREAD",
+      "status": "complete",
+      "bytes": 262144,
+      "sha256": "76960300e665fc10eef772c3ada5dfd68e1daeed4eb86891d31226d3e001d560"
+    },
+    "chip_spi_externo.bin": {
+      "address": "0x00000000",
+      "expected_bytes": 4194304,
+      "command": "DUMP",
+      "status": "complete",
+      "bytes": 4194304,
+      "sha256": "9cb8de366ec19e1099e37f754e3350559b863eb720d6552da03681276ed7177c"
+    },
+    "ram.bin": {
+      "address": "0x20000000",
+      "expected_bytes": 49152,
+      "command": "MEMREAD",
+      "status": "complete",
+      "bytes": 49152,
+      "sha256": "b1a676b81131ec80735fbb454874881a6a7a7e09a3dbe318732cb9636e6e7230"
+    },
+    "boot_memory_slice_1FFFC000.bin": {
+      "address": "0x1FFFC000",
+      "expected_bytes": 1024,
+      "command": "MEMREAD",
+      "status": "complete",
+      "bytes": 1024,
+      "sha256": "033402fdc6e2a5ba097292e04b11a31f335166766862c780de58cd0cc93485b5",
+      "region": "trecho da memoria de boot Artery; contido em boot_memory_artery.bin"
+    },
+    "boot_memory_artery.bin": {
+      "address": "0x1FFFA400",
+      "expected_bytes": 20480,
+      "command": "MEMREAD",
+      "status": "complete",
+      "bytes": 20480,
+      "sha256": "b31f8737a0e95de720b5989c7b8926e4374557547b1797c1bb4c8bb307a75afc",
+      "region": "memoria de boot Artery completa"
+    },
+    "user_system_data.bin": {
+      "address": "0x1FFFF800",
+      "expected_bytes": 512,
+      "command": "MEMREAD",
+      "status": "complete",
+      "bytes": 512,
+      "sha256": "e9924fe2d7958d23d1935e5dc044888466327b440b94a7edfc3ff528a30967d4",
+      "region": "dados de sistema / option bytes"
+    },
+    "device_flash_size.bin": {
+      "address": "0x1FFFF7E0",
+      "expected_bytes": 2,
+      "command": "MEMREAD",
+      "status": "complete",
+      "bytes": 2,
+      "sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2",
+      "region": "assinatura: capacidade da flash interna em KB"
+    },
+    "device_uid.bin": {
+      "address": "0x1FFFF7E8",
+      "expected_bytes": 12,
+      "command": "MEMREAD",
+      "status": "complete",
+      "bytes": 12,
+      "sha256": "6388a41b92fb9a6b4bd7413631d29bfb6f0d9957b2bbc9c68a650f102f79064e",
+      "region": "assinatura: UID de 96 bits"
+    },
+    "spi_jedec_id.bin": {
+      "address": "SPI JEDEC 0x9F",
+      "expected_bytes": 3,
+      "command": "JEDEC_ID",
+      "status": "complete",
+      "bytes": 3,
+      "sha256": "306852fd0810fa81b4b00c2f49a428be04606a10119e89151d2ef83084db1d44",
+      "region": "identificacao da flash SPI externa: fabricante/tipo/capacidade",
+      "capture_time_utc": "2026-12-22T00:08:05.48486-03:00"
+    },
+    "rtc_bpr.bin": {
+      "address": "0x40002850..0x4000289F",
+      "expected_bytes": 80,
+      "command": "RTC_BPR32",
+      "status": "complete",
+      "bytes": 80,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "region": "20 registradores BPR do RTC, 32 bits little-endian",
+      "capture_time_utc": "2026-12-22T00:08:05.502489-03:00"
+    },
+    "mcu_peripheral_regs.bin": {
+      "address": "pares (endereco,valor) de 32 bits",
+      "expected_bytes": 464,
+      "command": "MCU_REG32",
+      "status": "complete",
+      "bytes": 464,
+      "sha256": "8d9c4654177bd25334a10de8d74f1ecbecf871728c52d08ced63564a9793a5d9",
+      "region": "registradores selecionados de GPIO, USART, SPI e CRM; snapshot sequencial",
+      "capture_time_utc": "2026-12-22T00:08:05.743993-03:00"
+    },
+    "bk4819_regs.bin": {
+      "address": "BK4819 reg 0x00..0x7F",
+      "expected_bytes": 256,
+      "command": "BK4819_READ",
+      "status": "complete",
+      "bytes": 256,
+      "sha256": "6af180b65ef0ce704a0c2870dd891e615d3f503cedf62d14f080ee1e071df4de",
+      "region": "128 registradores BK4819; 16 bits little-endian por indice; captura sequencial",
+      "capture_time_utc": "2026-12-22T00:08:05.803517-03:00"
+    }
+  },
+  "scope": "flash principal 256 KB; flash SPI externa 4 MB; SRAM 48 KB; memoria boot AT32 20 KB; dados sistema 512 B; assinatura MCU; snapshot RTC BPR/BK4819/JEDEC/58 registradores MCU",
+  "status": "complete",
+  "flash_size_reported_kb": 256,
+  "correction": "O arquivo original option_bytes.bin era um trecho da memoria de boot em 0x1FFFC000; renomeado para boot_memory_slice_1FFFC000.bin. Os option bytes/dados de sistema reais estao em user_system_data.bin (0x1FFFF800).",
+  "peripheral_snapshot": {
+    "port": "COM3",
+    "loader": "fontloader_rt1000_extradump_uart6.hex",
+    "jedec_id": "c8 40 16",
+    "bk4819_reg00": "0x4819",
+    "rtc_bpr_nonzero": 0,
+    "mcu_registers_read": 58,
+    "mcu_registers_nonzero": 36,
+    "capture_note": "registradores lidos sequencialmente; nao sao um snapshot atomico"
+  },
+  "artifacts": {
+    "restore_app_from_dump.hex": {
+      "bytes": 692832,
+      "sha256": "41a429c0427d52d30d6a9e173f8f62bfc95a517ec4f9e56bea26cbcd30145351",
+      "origin": "derivado da aplicacao em flash_interna_mcu.bin"
+    },
+    "fontloader_rt1000_extradump_uart6.hex": {
+      "bytes": 692832,
+      "sha256": "4e89ca337ee1ff1dcc2926a9e0c09df982aeb9d86df490f54c5cd18f01acc77c",
+      "origin": "imagem gravada pelo operador para a captura adicional"
+    },
+    "fontloader_rt1000_extradump.c": {
+      "bytes": 12129,
+      "sha256": "d428e13b3a70bd084841f8a9bc8f454106b6355cbf6fa68ca4006b76804c6a26",
+      "origin": "fonte do loader adicional"
+    },
+    "build_fontloader_rt1000.py": {
+      "bytes": 5966,
+      "sha256": "2619a95f72f325501487700f972399c7918abc848a2312b0e463b1bd7bb67534",
+      "origin": "script de montagem arquivado"
+    },
+    "dump_perifericos_rt1000.py": {
+      "bytes": 6650,
+      "sha256": "3912b2462c7eacd0c8b929f7f26b51bd66cbf85f1705b547718484d617a7ef07",
+      "origin": "script da captura adicional"
+    },
+    "dump_rt1000_serial.py": {
+      "bytes": 9089,
+      "sha256": "ec5bb90a39894584389a74393562d4e62eaf8ae4e2b6dc12a7c0d434dc65d332",
+      "origin": "protocolo serial do dump"
+    },
+    "ROTEIRO_DUMP_PERIFERICOS_RT1000.md": {
+      "bytes": 3113,
+      "sha256": "41409ae2e0d5939a76c6f8ebc364f0a100b9d4fc461a19a8d3a3e9045ac8eb48",
+      "origin": "roteiro e resultado"
+    },
+    "MAPA_DUMP_COMPLETO.md": {
+      "bytes": 6657,
+      "sha256": "4df9fed2b041ceaa4e8b45ae4a76d69414ea181fe1945c9eced5184e2d27bd42",
+      "origin": "mapa e verificacao"
+    },
+    "bk4819_regs.csv": {
+      "bytes": 1687,
+      "sha256": "79ee60fe6da1224f18a85cc66309879a64beb46f020e34cfc3fddb33214b038d",
+      "origin": "representacao CSV derivada do respectivo binario"
+    },
+    "mcu_peripheral_regs.csv": {
+      "bytes": 2009,
+      "sha256": "2c156ff27f6502639614e70c02b8016e80cf8bc95fedf048ade32d1e4c3443ba",
+      "origin": "representacao CSV derivada do respectivo binario"
+    },
+    "rtc_bpr.csv": {
+      "bytes": 537,
+      "sha256": "5117b615994314ab629476d9e5c105b6f6c2aee7423dc8035b4e65d7030d2aaf",
+      "origin": "representacao CSV derivada do respectivo binario"
+    }
+  },
+  "publication": "Public RT-1000 Pro serial capture; unrelated local modes11_combo builds omitted."
+}
