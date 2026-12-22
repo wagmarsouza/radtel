@@ -58,7 +58,6 @@ O canônico de **9 modos** atual é `RT950_OEM_V0.30_v18_9MODOS_AM_MELHORADO`, a
 - **TX em AM profundo por laço de software.** O BK4829 não tem modulador de AM, então a AM de fábrica é fraca. Este build roda uma ISR de timer que lê o microfone e **chaveia o PA por PWM**, modulando a amplitude da portadora — AM de verdade. A portadora em repouso fica perto do teto prático do chaveamento (~84% de duty) para potência, a profundidade da modulação é ajustada para os picos de voz afundarem bem sem sobremodular, e o nível acompanha a voz de forma dinâmica (rastreador de pico lento), fazendo a AM **"respirar"** entre alto e baixo, mais perto da AM do RT-1000 Pro. Um pequeno reforço de excitação do PA (APC) também é aplicado.
 - **SSB / DSB.** Como antes, o chip não faz SSB verdadeiro; o caminho de SSB (modo 2) usa o mesmo motor de amplitude com o bias da portadora pela metade (DSB-AM de portadora reduzida, ≈ −6 dBc). Inteligível num receptor SSB, não um sinal SSB limpo.
 - **Banda / modos / ícone** herdados dos builds anteriores (RX 18–999 MHz; TX 18–999 MHz exceto a faixa aérea 108–136 MHz, salvo com AIRTOG; rótulos de modo por VFO; ícone de avião).
-- **Limitação conhecida.** O **tom de roger no fim do TX só é audível num receptor em FM** (o tom nativo é FM). Um roger modulado em AM para receptores AM/SSB está em desenvolvimento e **não** está neste build.
 
 | Arquivo | Tamanho | SHA-256 |
 |---|---|---|
