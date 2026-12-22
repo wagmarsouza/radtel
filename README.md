@@ -18,7 +18,7 @@ Performs static analysis of Windows updater packages without executing them, ext
 
 ## Firmware mods (RT-1000 Pro)
 
-Community-built firmware mods for the RT-1000 Pro are published as downloadable `.bin` / `.hex` under [Releases](https://github.com/wagmarsouza/radtel/releases) - see [**RT-1000 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/firmware-mods-v1): wide 18-999 MHz RX/tuning, DSB/AM TX, 3-level TX power, cross-band RX, and display options. Flash them with the Universal Uploader above; each file lists its SHA-256.
+Community-built firmware mods for the RT-1000 Pro are published as downloadable `.bin` / `.hex` under [Releases](https://github.com/wagmarsouza/radtel/releases) and in [`projects/rt1000-pro-firmware-mods/`](projects/rt1000-pro-firmware-mods/README.md): wide 18-999 MHz RX/tuning, DSB/AM TX, 3-level TX power (FM/AM/SSB), cross-band RX, display options, and an extended modulation menu - **9 modes** (FM/AM/SSB plus WFM/NFM/BYP/RAW/CW/FSK), or **11** in the combo build that adds **real USB/LSB SSB** (polar/phasing; emulation-validated, not yet bench-confirmed). One combo build also enables **airband TX (108-137 MHz)** - illegal and unsafe without authorization; the plain 9-mode build keeps the factory airband lock. Flash them with the Universal Uploader above; each file lists its SHA-256.
 
 ## Firmware mods (RT-950 Pro)
 
