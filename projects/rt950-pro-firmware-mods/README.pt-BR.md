@@ -34,6 +34,23 @@ Build comunitário de firmware para o **Radtel RT-950 Pro** (fábrica **V0.30**)
 
 Os mesmos arquivos `.BTF` estão anexados em [**RT-950 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v1) na seção Releases.
 
+## Release v2 — correção do TX em AM/SSB e builds de 9 modos
+
+Os builds mais novos estão anexados na versão [**RT-950 Pro firmware mods v2**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v2). Eles mantêm o comportamento de faixa descrito acima (RX 18–999 MHz; TX 18–999 MHz exceto a airband 108–136 MHz, salvo com o AIRTOG ligado). As imagens de 9 modos são maiores que os dois patches (`.bin` de 401.408 ou 402.432 bytes, mesma base `0x08003000`).
+
+| Build | O que é |
+|---|---|
+| `RT950_OEM_V0.30_v17_FINAL_CBA_SSBdiv2_CANONICO_TXPWR_LMH_ALLEQ` | 3 modos (FM / AM / SSB) com a correção do nível de TX em AM/SSB. |
+| `RT950_OEM_V0.30_v18_9MODOS_TXMODO_TXPWR_LMH_ALLEQ` | 9 modos (FM AM SSB WFM NFM BYP RAW CW FSK) com RX e TX por modo e a correção do nível de TX em AM/SSB. |
+| `RT950_OEM_V0.30_v18_9MODOS_CANONICO` | **Build canônico de 9 modos**: a imagem canônica do Patch 2 mais a camada de 9 modos (nove entradas no menu RX Modulation e rótulos de modo no VFO). Testado em bancada no rádio do dono. É anterior à correção do nível de TX em AM/SSB e à reformulação de RX/TX por modo do build `TXMODO_TXPWR_LMH_ALLEQ`. Também está nesta pasta. |
+
+| Arquivo | Tamanho | SHA-256 |
+|---|---|---|
+| `RT950_OEM_V0.30_v18_9MODOS_CANONICO.BTF` | 402.432 B | `22be9f8d978b22b1d1165184cf456fe03e9debffb12c360f222b45d3425940c9` |
+| `RT950_OEM_V0.30_v18_9MODOS_CANONICO.bin` | 401.408 B | `000f5fece1e22b415936ce3137b80137618c84ed672d54c76a28765f80240d84` |
+
+O SHA-256 de todos os arquivos do v2 está em `SHA256SUMS_v2.txt`, anexado à versão.
+
 ## Validação (honesta)
 
 - **Anti-brick (emulação).** O caminho de boot de cada imagem é **byte-a-byte idêntico** à imagem-base conhecida-boa, verificado por emulação diferencial de boot. O mod fica inteiramente numa região livre de flash acima da imagem de fábrica; o caminho de boot/OEM não é tocado.

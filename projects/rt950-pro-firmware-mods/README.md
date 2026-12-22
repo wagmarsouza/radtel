@@ -34,6 +34,23 @@ Community firmware build for the **Radtel RT-950 Pro** (factory **V0.30**), prod
 
 The same `.BTF` files are attached to [**RT-950 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v1) under Releases.
 
+## Release v2 — AM/SSB TX fix and 9-mode builds
+
+Newer builds are attached to the [**RT-950 Pro firmware mods v2**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v2) release. They keep the band behavior described above (RX 18–999 MHz; TX 18–999 MHz except the airband 108–136 MHz unless AIRTOG is on). The 9-mode images are larger than the two patches (`.bin` 401,408 or 402,432 bytes, same base `0x08003000`).
+
+| Build | What it is |
+|---|---|
+| `RT950_OEM_V0.30_v17_FINAL_CBA_SSBdiv2_CANONICO_TXPWR_LMH_ALLEQ` | 3 modes (FM / AM / SSB) with the AM/SSB TX level fix. |
+| `RT950_OEM_V0.30_v18_9MODOS_TXMODO_TXPWR_LMH_ALLEQ` | 9 modes (FM AM SSB WFM NFM BYP RAW CW FSK) with per-mode RX and TX and the AM/SSB TX level fix. |
+| `RT950_OEM_V0.30_v18_9MODOS_CANONICO` | **9-mode canonical build**: the Patch 2 canonical image plus the 9-mode layer (nine entries in the RX Modulation menu and mode labels on the VFO). Bench-tested on the owner's radio. It predates the AM/SSB TX level fix and the per-mode RX/TX rework of the `TXMODO_TXPWR_LMH_ALLEQ` build. Also committed in this folder. |
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `RT950_OEM_V0.30_v18_9MODOS_CANONICO.BTF` | 402,432 B | `22be9f8d978b22b1d1165184cf456fe03e9debffb12c360f222b45d3425940c9` |
+| `RT950_OEM_V0.30_v18_9MODOS_CANONICO.bin` | 401,408 B | `000f5fece1e22b415936ce3137b80137618c84ed672d54c76a28765f80240d84` |
+
+The SHA-256 of every v2 file is in `SHA256SUMS_v2.txt`, attached to the release.
+
 ## Validation (honest)
 
 - **Anti-brick (emulation).** The boot path of every image is **byte-identical** to the known-good base image, verified by differential boot emulation. The mod lives entirely in a free flash region above the factory image; the boot/OEM path is untouched.

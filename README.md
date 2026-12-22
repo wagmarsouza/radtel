@@ -22,7 +22,7 @@ Community-built firmware mods for the RT-1000 Pro are published as downloadable 
 
 ## Firmware mods (RT-950 Pro)
 
-Community-built firmware mods for the **RT-950 Pro** (factory V0.30) are delivered as two patches — see [`projects/rt950-pro-firmware-mods/`](projects/rt950-pro-firmware-mods/README.md) and the [**RT-950 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v1) release: wide 18–999 MHz RX/TX, airband (108–136 MHz) no longer forced to AM, reduced-carrier DSB-AM SSB TX, FM/AM/SSB VFO labels, and an optional AIRTOG toggle (power-on + `0`) that enables airband TX with an airplane icon. Delivered as `.BTF` / `.bin`; each file lists its SHA-256.
+Community-built firmware mods for the **RT-950 Pro** (factory V0.30) are delivered as two patches — see [`projects/rt950-pro-firmware-mods/`](projects/rt950-pro-firmware-mods/README.md) and the [**RT-950 Pro firmware mods**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v1) release: wide 18–999 MHz RX/TX, airband (108–136 MHz) no longer forced to AM, reduced-carrier DSB-AM SSB TX, FM/AM/SSB VFO labels, and an optional AIRTOG toggle (power-on + `0`) that enables airband TX with an airplane icon. The [**RT-950 Pro firmware mods v2**](https://github.com/wagmarsouza/radtel/releases/tag/rt950-firmware-mods-v2) release adds the AM/SSB TX level fix and the 9-mode builds (FM AM SSB WFM NFM BYP RAW CW FSK), including the bench-tested 9-mode canonical build `RT950_OEM_V0.30_v18_9MODOS_CANONICO`. Delivered as `.BTF` / `.bin`; each file lists its SHA-256.
 
 ## Device captures
 
@@ -41,7 +41,7 @@ Community-built firmware mods for the **RT-950 Pro** (factory V0.30) are deliver
 - Uploader: `uploader-vX.Y.Z`
 - Extractor: `extractor-vX.Y.Z`
 - Firmware mods (RT-1000 Pro): `firmware-mods-v1`
-- Firmware mods (RT-950 Pro): `rt950-firmware-mods-v1`
+- Firmware mods (RT-950 Pro): `rt950-firmware-mods-v1`, `rt950-firmware-mods-v2`
 
 ## Disclaimer
 
