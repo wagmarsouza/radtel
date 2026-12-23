@@ -70,7 +70,7 @@ The AM TX depth/power and the mode behavior were **bench-tested on the owner's r
 
 Two new **functional AM-TX builds** that improve the *quality* of the modulation over v3. v3's AM parks the carrier near the chop ceiling (~84% duty) and modulates only downward — loud, but a one-sided (half-wave) envelope. v4 makes the AM **symmetric** (the envelope swings both above and below the carrier), which sounds cleaner on an AM receiver, and uses a **noise-shaped chop** that spreads the discrete 16 kHz chop spur into a lower, broad floor.
 
-Both were **bench-tested functional** on the owner's radio.
+Both were **bench-tested functional** on the owner's radio. **`AM_z5_SIM60` is the recommended canonical AM build** — its higher carrier gives more average power while keeping the symmetric sound; `AM_z2_ACC1500_RADMOD` is the faithful RadMod port, kept as the cleaner, lower-power alternative.
 
 - **`AM_z2_ACC1500_RADMOD`** — a port of the **ACC1500** AM technique from the **RadMod** firmware for this radio (credit for the ACC1500 algorithm goes to the RadMod author). The carrier sits at ~50% duty and the PA chop runs a first-order **error-feedback sigma-delta**: it accumulates the OFF time beyond a 1500-tick threshold and releases the OFF edge on a noise-shaped schedule, spreading the 16 kHz mirror. Classic symmetric AM — cleaner sound, lower average power.
 - **`AM_z5_SIM60`** — the same ACC1500 engine with the carrier raised to **~60% duty**. 60% is the symmetry sweet spot: the sigma-delta's edge-skip lets the positive half rise toward ~100% while the negative half reaches the chop floor, so 60% is the midpoint of the usable range — the **highest carrier that still modulates symmetrically**. Keeps z2's symmetric sound but with noticeably more average power.
