@@ -75,6 +75,8 @@ Os dois foram **testados em bancada e são funcionais** no rádio do dono. **O `
 - **`AM_z2_ACC1500_RADMOD`** — um porte da técnica de AM **ACC1500** do firmware **RadMod** para este rádio (o crédito do algoritmo ACC1500 é do autor do RadMod). A portadora fica em ~50% de duty e o chop do PA roda um **sigma-delta por realimentação de erro** de 1ª ordem: acumula o tempo OFF acima de um limiar de 1500 ticks e solta a borda OFF numa agenda modelada por ruído, espalhando o espelho de 16 kHz. AM simétrico clássico — som mais limpo, potência média menor.
 - **`AM_z5_SIM60`** — o mesmo motor ACC1500 com a portadora elevada a **~60% de duty**. 60% é o ponto ótimo de simetria: o edge-skip do sigma-delta deixa a metade positiva subir até ~100% enquanto a negativa alcança o piso do chop, então 60% é o meio da faixa útil — a **maior portadora que ainda modula de forma simétrica**. Mantém o som simétrico do z2, mas com bem mais potência média.
 
+- **`AM_z6_SIM67_MAXPOT`** — o build de **potência máxima**, portadora em ~67% de duty. Fica **acima do teto de simetria**, então a modulação começa a pender pra um lado e a qualidade do áudio cai um pouco — uma **troca aceitável por mais potência**. Escolha este só se quer a portadora mais alta e não se importa com a leve perda de qualidade; caso contrário o z5 é a melhor escolha geral.
+
 Os dois herdam o RX/TX amplo dos builds anteriores e o motor de AM por chop do PA via ISR de software (o BK4829 não tem modulador de AM). O canônico de 9 modos do v3 não muda; o v4 é especificamente sobre a qualidade do AM TX.
 
 | Arquivo | Tamanho | SHA-256 |
@@ -83,6 +85,8 @@ Os dois herdam o RX/TX amplo dos builds anteriores e o motor de AM por chop do P
 | `RT950_OEM_V0.30_AM_z2_ACC1500_RADMOD.bin` | 402.432 B | `e4cda8f0828bc7b14db611d897fc8f0b57eb9cc4484a1cbaffa8bb9c000f4594` |
 | `RT950_OEM_V0.30_AM_z5_SIM60.BTF` | 403.456 B | `7883f41e591653454e36b7fa58d565aafc28e8b53d93543d3ca69afbaac008f3` |
 | `RT950_OEM_V0.30_AM_z5_SIM60.bin` | 402.432 B | `814548af676e1834ce75fb6600fd7906ec8507577f88c49340d9c360ca58314b` |
+| `RT950_OEM_V0.30_AM_z6_SIM67_MAXPOT.BTF` | 403.456 B | `cf7dc887ffed2a6c25e4c5f3f964000a35668918216ca75eeb87f5777e74ad37` |
+| `RT950_OEM_V0.30_AM_z6_SIM67_MAXPOT.bin` | 402.432 B | `6a1ebd06fb57ef02250b5a5172a045fe3431c43a10e16fcf97e4855204c4694e` |
 
 O SHA-256 de todos os arquivos do v4 está em `SHA256SUMS_v4.txt`, anexado à versão.
 
