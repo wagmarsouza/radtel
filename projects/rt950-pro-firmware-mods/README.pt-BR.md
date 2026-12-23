@@ -66,6 +66,26 @@ O canônico de **9 modos** atual é `RT950_OEM_V0.30_v18_9MODOS_AM_MELHORADO`, a
 
 A profundidade/potência do TX em AM e o comportamento dos modos foram **testados em bancada no rádio do dono** (AM real e com nuance em AM, e DSB de portadora reduzida em SSB). O SHA-256 de todos os arquivos do v3 está em `SHA256SUMS_v3.txt`, anexado à versão.
 
+## Versão v4 — AM TX simétrico (z2 / z5)
+
+Dois novos **builds funcionais de AM TX** que melhoram a *qualidade* da modulação em relação ao v3. O AM do v3 estaciona a portadora perto do teto do chop (~84% de duty) e modula só pra baixo — alto, mas com envoltória unilateral (meia-onda). O v4 deixa o AM **simétrico** (a envoltória oscila acima e abaixo da portadora), o que soa mais limpo num receptor de AM, e usa um **chop com modelagem de ruído** que espalha a espúria discreta de 16 kHz num piso baixo e largo.
+
+Os dois foram **testados em bancada e são funcionais** no rádio do dono.
+
+- **`AM_z2_ACC1500_RADMOD`** — um porte da técnica de AM **ACC1500** do firmware **RadMod** para este rádio (o crédito do algoritmo ACC1500 é do autor do RadMod). A portadora fica em ~50% de duty e o chop do PA roda um **sigma-delta por realimentação de erro** de 1ª ordem: acumula o tempo OFF acima de um limiar de 1500 ticks e solta a borda OFF numa agenda modelada por ruído, espalhando o espelho de 16 kHz. AM simétrico clássico — som mais limpo, potência média menor.
+- **`AM_z5_SIM60`** — o mesmo motor ACC1500 com a portadora elevada a **~60% de duty**. 60% é o ponto ótimo de simetria: o edge-skip do sigma-delta deixa a metade positiva subir até ~100% enquanto a negativa alcança o piso do chop, então 60% é o meio da faixa útil — a **maior portadora que ainda modula de forma simétrica**. Mantém o som simétrico do z2, mas com bem mais potência média.
+
+Os dois herdam o RX/TX amplo dos builds anteriores e o motor de AM por chop do PA via ISR de software (o BK4829 não tem modulador de AM). O canônico de 9 modos do v3 não muda; o v4 é especificamente sobre a qualidade do AM TX.
+
+| Arquivo | Tamanho | SHA-256 |
+|---|---|---|
+| `RT950_OEM_V0.30_AM_z2_ACC1500_RADMOD.BTF` | 403.456 B | `867846230a804d51f23da13089a94520b54edbdb1e88b437ce8dc9c58d287b36` |
+| `RT950_OEM_V0.30_AM_z2_ACC1500_RADMOD.bin` | 402.432 B | `e4cda8f0828bc7b14db611d897fc8f0b57eb9cc4484a1cbaffa8bb9c000f4594` |
+| `RT950_OEM_V0.30_AM_z5_SIM60.BTF` | 403.456 B | `7883f41e591653454e36b7fa58d565aafc28e8b53d93543d3ca69afbaac008f3` |
+| `RT950_OEM_V0.30_AM_z5_SIM60.bin` | 402.432 B | `814548af676e1834ce75fb6600fd7906ec8507577f88c49340d9c360ca58314b` |
+
+O SHA-256 de todos os arquivos do v4 está em `SHA256SUMS_v4.txt`, anexado à versão.
+
 ## Validação (honesta)
 
 - **Anti-brick (emulação).** O caminho de boot de cada imagem é **byte-a-byte idêntico** à imagem-base conhecida-boa, verificado por emulação diferencial de boot. O mod fica inteiramente numa região livre de flash acima da imagem de fábrica; o caminho de boot/OEM não é tocado.

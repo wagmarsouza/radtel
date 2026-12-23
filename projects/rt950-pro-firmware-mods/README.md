@@ -66,6 +66,26 @@ The current **9-mode canonical** is `RT950_OEM_V0.30_v18_9MODOS_AM_MELHORADO`, a
 
 The AM TX depth/power and the mode behavior were **bench-tested on the owner's radio** (real, nuanced AM in AM and reduced-carrier DSB in SSB). The SHA-256 of every v3 file is in `SHA256SUMS_v3.txt`, attached to the release.
 
+## Release v4 — Symmetric AM TX (z2 / z5)
+
+Two new **functional AM-TX builds** that improve the *quality* of the modulation over v3. v3's AM parks the carrier near the chop ceiling (~84% duty) and modulates only downward — loud, but a one-sided (half-wave) envelope. v4 makes the AM **symmetric** (the envelope swings both above and below the carrier), which sounds cleaner on an AM receiver, and uses a **noise-shaped chop** that spreads the discrete 16 kHz chop spur into a lower, broad floor.
+
+Both were **bench-tested functional** on the owner's radio.
+
+- **`AM_z2_ACC1500_RADMOD`** — a port of the **ACC1500** AM technique from the **RadMod** firmware for this radio (credit for the ACC1500 algorithm goes to the RadMod author). The carrier sits at ~50% duty and the PA chop runs a first-order **error-feedback sigma-delta**: it accumulates the OFF time beyond a 1500-tick threshold and releases the OFF edge on a noise-shaped schedule, spreading the 16 kHz mirror. Classic symmetric AM — cleaner sound, lower average power.
+- **`AM_z5_SIM60`** — the same ACC1500 engine with the carrier raised to **~60% duty**. 60% is the symmetry sweet spot: the sigma-delta's edge-skip lets the positive half rise toward ~100% while the negative half reaches the chop floor, so 60% is the midpoint of the usable range — the **highest carrier that still modulates symmetrically**. Keeps z2's symmetric sound but with noticeably more average power.
+
+Both share the earlier builds' wide RX/TX and the software ISR PA-chop AM engine (the BK4829 has no AM modulator). The nine-mode canonical of v3 is unchanged; v4 is specifically about the AM-TX quality.
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `RT950_OEM_V0.30_AM_z2_ACC1500_RADMOD.BTF` | 403,456 B | `867846230a804d51f23da13089a94520b54edbdb1e88b437ce8dc9c58d287b36` |
+| `RT950_OEM_V0.30_AM_z2_ACC1500_RADMOD.bin` | 402,432 B | `e4cda8f0828bc7b14db611d897fc8f0b57eb9cc4484a1cbaffa8bb9c000f4594` |
+| `RT950_OEM_V0.30_AM_z5_SIM60.BTF` | 403,456 B | `7883f41e591653454e36b7fa58d565aafc28e8b53d93543d3ca69afbaac008f3` |
+| `RT950_OEM_V0.30_AM_z5_SIM60.bin` | 402,432 B | `814548af676e1834ce75fb6600fd7906ec8507577f88c49340d9c360ca58314b` |
+
+The SHA-256 of every v4 file is in `SHA256SUMS_v4.txt`, attached to the release.
+
 ## Validation (honest)
 
 - **Anti-brick (emulation).** The boot path of every image is **byte-identical** to the known-good base image, verified by differential boot emulation. The mod lives entirely in a free flash region above the factory image; the boot/OEM path is untouched.
